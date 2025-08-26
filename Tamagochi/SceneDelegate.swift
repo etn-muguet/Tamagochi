@@ -13,10 +13,29 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
 
     func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options connectionOptions: UIScene.ConnectionOptions) {
-        // Use this method to optionally configure and attach the UIWindow `window` to the provided UIWindowScene `scene`.
-        // If using a storyboard, the `window` property will automatically be initialized and attached to the scene.
-        // This delegate does not imply the connecting scene or session are new (see `application:configurationForConnectingSceneSession` instead).
-        guard let _ = (scene as? UIWindowScene) else { return }
+        guard let scene = (scene as? UIWindowScene) else { return }
+        
+        window = UIWindow(windowScene: scene )
+        
+        window?.backgroundColor = .background
+        
+        let tabBar = UITabBarController()
+        
+        let lottoVC = LottoViewController()
+        
+        lottoVC.tabBarItem = UITabBarItem(title: "로또", image: nil, tag: 0)
+        
+        let boxVC = BoxOfficeViewController()
+        boxVC.tabBarItem = UITabBarItem(title: "박스오피스", image: nil, tag: 1)
+        
+        let mainVC = UINavigationController(rootViewController: MainViewController())
+        mainVC.tabBarItem = UITabBarItem(title: "다마고치", image: nil, tag: 2)
+
+        
+        tabBar.viewControllers = [lottoVC,boxVC,mainVC]
+        window?.rootViewController = tabBar
+
+        window?.makeKeyAndVisible()
     }
 
     func sceneDidDisconnect(_ scene: UIScene) {

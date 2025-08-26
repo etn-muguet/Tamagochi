@@ -6,6 +6,13 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		EAC4E3B62E587A2700EFC747 /* SnapKit in Frameworks */ = {isa = PBXBuildFile; productRef = EAC4E3B52E587A2700EFC747 /* SnapKit */; };
+		EAC4E3B92E587A3A00EFC747 /* RxCocoa in Frameworks */ = {isa = PBXBuildFile; productRef = EAC4E3B82E587A3A00EFC747 /* RxCocoa */; };
+		EAC4E3BB2E587A3A00EFC747 /* RxSwift in Frameworks */ = {isa = PBXBuildFile; productRef = EAC4E3BA2E587A3A00EFC747 /* RxSwift */; };
+		EAED379D2E5D81B40004AF13 /* Alamofire in Frameworks */ = {isa = PBXBuildFile; productRef = EAED379C2E5D81B40004AF13 /* Alamofire */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
 		EAC4E3932E58740600EFC747 /* Tamagochi.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Tamagochi.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -36,6 +43,10 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				EAC4E3BB2E587A3A00EFC747 /* RxSwift in Frameworks */,
+				EAED379D2E5D81B40004AF13 /* Alamofire in Frameworks */,
+				EAC4E3B92E587A3A00EFC747 /* RxCocoa in Frameworks */,
+				EAC4E3B62E587A2700EFC747 /* SnapKit in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -78,6 +89,10 @@
 			);
 			name = Tamagochi;
 			packageProductDependencies = (
+				EAC4E3B52E587A2700EFC747 /* SnapKit */,
+				EAC4E3B82E587A3A00EFC747 /* RxCocoa */,
+				EAC4E3BA2E587A3A00EFC747 /* RxSwift */,
+				EAED379C2E5D81B40004AF13 /* Alamofire */,
 			);
 			productName = Tamagochi;
 			productReference = EAC4E3932E58740600EFC747 /* Tamagochi.app */;
@@ -107,6 +122,11 @@
 			);
 			mainGroup = EAC4E38A2E58740600EFC747;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				EAC4E3B42E587A2700EFC747 /* XCRemoteSwiftPackageReference "SnapKit" */,
+				EAC4E3B72E587A3A00EFC747 /* XCRemoteSwiftPackageReference "RxSwift" */,
+				EAED379B2E5D81B40004AF13 /* XCRemoteSwiftPackageReference "Alamofire" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = EAC4E3942E58740600EFC747 /* Products */;
 			projectDirPath = "";
@@ -149,7 +169,7 @@
 				INFOPLIST_FILE = Tamagochi/Info.plist;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
-				INFOPLIST_KEY_UIMainStoryboardFile = Main;
+				INFOPLIST_KEY_UIMainStoryboardFile = "";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -176,7 +196,7 @@
 				INFOPLIST_FILE = Tamagochi/Info.plist;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
-				INFOPLIST_KEY_UIMainStoryboardFile = Main;
+				INFOPLIST_KEY_UIMainStoryboardFile = "";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -333,6 +353,56 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		EAC4E3B42E587A2700EFC747 /* XCRemoteSwiftPackageReference "SnapKit" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/SnapKit/SnapKit.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 5.7.1;
+			};
+		};
+		EAC4E3B72E587A3A00EFC747 /* XCRemoteSwiftPackageReference "RxSwift" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/ReactiveX/RxSwift.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 6.9.0;
+			};
+		};
+		EAED379B2E5D81B40004AF13 /* XCRemoteSwiftPackageReference "Alamofire" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/Alamofire/Alamofire.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 5.10.2;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		EAC4E3B52E587A2700EFC747 /* SnapKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = EAC4E3B42E587A2700EFC747 /* XCRemoteSwiftPackageReference "SnapKit" */;
+			productName = SnapKit;
+		};
+		EAC4E3B82E587A3A00EFC747 /* RxCocoa */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = EAC4E3B72E587A3A00EFC747 /* XCRemoteSwiftPackageReference "RxSwift" */;
+			productName = RxCocoa;
+		};
+		EAC4E3BA2E587A3A00EFC747 /* RxSwift */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = EAC4E3B72E587A3A00EFC747 /* XCRemoteSwiftPackageReference "RxSwift" */;
+			productName = RxSwift;
+		};
+		EAED379C2E5D81B40004AF13 /* Alamofire */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = EAED379B2E5D81B40004AF13 /* XCRemoteSwiftPackageReference "Alamofire" */;
+			productName = Alamofire;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = EAC4E38B2E58740600EFC747 /* Project object */;
 }
