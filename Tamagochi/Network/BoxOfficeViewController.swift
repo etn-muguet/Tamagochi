@@ -13,6 +13,8 @@ import Alamofire
 
 class BoxOfficeViewController: UIViewController {
     
+    let viewModel = BoxOfficeViewModel()
+    
     let disposeBag = DisposeBag()
 
     
@@ -35,6 +37,7 @@ class BoxOfficeViewController: UIViewController {
         viewDesign()
         bind()
         
+
  
     }
     
@@ -49,28 +52,16 @@ class BoxOfficeViewController: UIViewController {
             }
             .disposed(by: disposeBag)
         
-
-        searchBar.rx.searchButtonClicked
-            .withLatestFrom(searchBar.rx.text.orEmpty)
-            .flatMap { text in
-                Network.boxCall(query: text)
-            }
-            .subscribe(with: self) { owner, value in
-                print("value=박스오피스")
-                
-                owner.list.onNext(value.boxOfficeResult.dailyBoxOfficeList)
-
-            } onError: { owner, error in
-                print("onError")
-
-            } onCompleted: { owner in
-                print("onCompleted")
-
-            } onDisposed: { owner in
-                print("onDisposed")
-
-            }
+        let input = BoxOfficeViewModel.Input(searchButtonClicked: searchBar.rx.searchButtonClicked, text: searchBar.rx.text.orEmpty)
+        
+        let output = viewModel.transform(input: input)
+        
+        output.list
+            .bind(to: self.list)
             .disposed(by: disposeBag)
+        
+
+
 
     }
     func viewDesign() {

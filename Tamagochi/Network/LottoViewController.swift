@@ -13,51 +13,33 @@ import Alamofire
 
 class LottoViewController: UIViewController {
     
+    let viewModel = LottoViewModel()
+    
     let disposeBag = DisposeBag()
     
     let textField = UITextField()
     let button = UIButton()
-    let label = UILabel()
+    var label = UILabel()
     
-    private let labelText = BehaviorSubject(value: "고래밥")
-
     override func viewDidLoad() {
         super.viewDidLoad()
         
         viewDesign()
         bind()
         
-     
-        button.rx.tap
-            .withLatestFrom(textField.rx.text.orEmpty)
-            .flatMap { text in
-                Network.callRequest(query: text)
-            }
-            .subscribe(with: self) { owner, value in
-                print("onNext")
-                
-                owner.label.text = "\(value.drwtNo1),\(value.drwtNo2),\(value.drwtNo3),\(value.drwtNo4),\(value.drwtNo5),\(value.drwtNo6),\(value.bnusNo)"
-                
-            } onError: { owner, error in
-                print("onError")
-
-            } onCompleted: { owner in
-                print("onCompleted")
-
-            } onDisposed: { owner in
-                print("onDisposed")
-
-            }
-            .disposed(by: disposeBag)
-
         
-        
-
 
     }
     
     func bind() {
         
+        let input = LottoViewModel.Input(buttonTap: button.rx.tap, text: textField.rx.text.orEmpty)
+        let output = viewModel.transform(input: input)
+        
+        output.text
+            .bind(to: label.rx.text)
+            .disposed(by: disposeBag)
+  
     }
     func viewDesign() {
         
