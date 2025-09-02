@@ -9,16 +9,21 @@ import Foundation
 import RxSwift
 import RxCocoa
 import Alamofire
+import Toast
 
 class LottoViewModel: BaseViewModel {
     
     let disposeBag = DisposeBag()
+    
 
     
     struct Input {
         
         let buttonTap: ControlEvent<Void>
         let text: ControlProperty<String>
+        let toast: (String) -> Void
+        let alert: (String) -> Void
+
         
     }
     struct Output {
@@ -34,15 +39,33 @@ class LottoViewModel: BaseViewModel {
             .withLatestFrom(input.text)
             .flatMap { text in
                 Network.callRequest(query: text)
+                    .debug("통신 옵저버블")
+                    
             }
+            .retry(3)
+//            .catchAndReturn(Lotto(drwNoDate: "에러발생", drwtNo1: 0, drwtNo2: 0, drwtNo3: 0, drwtNo4: 0, drwtNo5: 0, drwtNo6: 0, bnusNo: 0))
+            .debug("버튼탭 옵저버블^^")
             .subscribe(with: self) { owner, value in
                 print("onNext")
                 
-                text.accept("\(value.drwtNo1),\(value.drwtNo2),\(value.drwtNo3),\(value.drwtNo4),\(value.drwtNo5),\(value.drwtNo6),\(value.bnusNo)")
+                text.accept(value.allNum)
         
             } onError: { owner, error in
                 print("onError")
                 
+                input.toast("\(error)")
+
+                
+                if let afError = error as? AFError,
+                   let urlError = afError.underlyingError as? URLError {
+                    switch urlError.code {
+                    case .notConnectedToInternet:
+                        input.alert("인터넷 연결이 끊겼습니다.")
+                        
+                        
+                    default: 0
+                    }
+                }
             } onCompleted: { owner in
                 print("onCompleted")
                 

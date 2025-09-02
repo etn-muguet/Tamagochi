@@ -9,9 +9,19 @@ import UIKit
 import RxSwift
 import RxCocoa
 import SnapKit
-import Alamofire
+import Toast
+
 
 class LottoViewController: UIViewController {
+    
+    let toast: ToastStyle = {
+        var toast = ToastStyle()
+        toast.backgroundColor = .black.withAlphaComponent(0.5)
+        toast.messageColor = .white
+        toast.cornerRadius = 10
+        
+        return toast
+    }()
     
     let viewModel = LottoViewModel()
     
@@ -27,13 +37,15 @@ class LottoViewController: UIViewController {
         viewDesign()
         bind()
         
-        
-
+   
     }
     
     func bind() {
         
-        let input = LottoViewModel.Input(buttonTap: button.rx.tap, text: textField.rx.text.orEmpty)
+        
+        
+    
+        let input = LottoViewModel.Input(buttonTap: button.rx.tap, text: textField.rx.text.orEmpty, toast: toastAction, alert: showAlert)
         let output = viewModel.transform(input: input)
         
         output.text
@@ -41,6 +53,26 @@ class LottoViewController: UIViewController {
             .disposed(by: disposeBag)
   
     }
+    func toastAction(message: String) {
+        
+        view.makeToast(message , position: .center, title: "네트워크 통신 에러")
+
+    }
+    func showAlert(message: String) {
+        
+        let alert = UIAlertController(title: "에러", message: message, preferredStyle: .alert)
+                
+                let ok1 = UIAlertAction(title: "OK", style: .default)
+                let ok4 = UIAlertAction(title: "OK4", style: .cancel)
+                
+                alert.addAction(ok1)
+                alert.addAction(ok4)
+  
+                
+                //4.띄우기 presnt
+                present(alert, animated: true)
+    }
+    
     func viewDesign() {
         
         view.addSubview(button)

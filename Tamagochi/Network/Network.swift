@@ -19,6 +19,10 @@ struct Lotto: Decodable {
     let drwtNo5: Int
     let drwtNo6: Int
     let bnusNo: Int
+    
+    var allNum: String  {
+        return  "\(drwtNo1),\(drwtNo2),\(drwtNo3),\(drwtNo4),\(drwtNo5),\(drwtNo6),\(bnusNo)"
+    }
 }
 
 struct BoxOffice: Decodable {
@@ -34,8 +38,9 @@ struct DailyBoxOffice: Decodable {
 }
 
 
-
 class Network {
+    
+
     
     static func boxCall(query: String) -> Observable<BoxOffice> {
         
@@ -56,7 +61,24 @@ class Network {
                 case .failure(let error):
                     print("실패")
                     
-                    observer.onError(error)
+                    
+                    if let afError = error as? AFError,
+                       let urlError = afError.underlyingError as? URLError {
+                        switch urlError.code {
+                        case .notConnectedToInternet:
+                            print("인터넷이 연결ㄴ.")
+                            observer.onError(urlError)
+
+                        default:
+                            print("기타 오류: \(urlError)")
+                        }
+                        
+                    } else {
+                        observer.onError(error)
+
+                    }
+                    
+                    
                 }
             }
             

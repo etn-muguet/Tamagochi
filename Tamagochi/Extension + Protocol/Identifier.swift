@@ -14,3 +14,10 @@ extension UITableViewCell {
     }
 
 }
+extension UICollectionViewCell {
+    
+    static func identifier() -> String {
+        return String(describing: self)
+    }
+
+}

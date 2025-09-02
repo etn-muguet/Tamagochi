@@ -69,7 +69,7 @@ class NicknameSettingViewController: UIViewController {
         naviButton.rx.tap
             .bind(with: self) { owner, _ in
                 print("저장 클릭")
-//                UserDefaults.standard.set(owner.nicknameTextField.rx.text.orEmpty, forKey: "nickname")
+
                 
                 print(UserDefaults.standard.string(forKey: "nickname") ?? "")
 

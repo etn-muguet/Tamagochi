@@ -14,12 +14,11 @@ extension UILabel {
         let customLabel = UILabel()
         
         customLabel.text = title
-        customLabel.textColor = .systemGray
+        customLabel.textColor = .black.withAlphaComponent(0.7)
         customLabel.textAlignment = textAlignment
         customLabel.font = .systemFont(ofSize: size, weight: .medium)
         customLabel.numberOfLines = 0
         
-        customLabel.backgroundColor = .systemGreen //삭제
         
         return customLabel
     }

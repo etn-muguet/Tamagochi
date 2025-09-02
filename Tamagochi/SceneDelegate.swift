@@ -28,7 +28,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         let boxVC = BoxOfficeViewController()
         boxVC.tabBarItem = UITabBarItem(title: "박스오피스", image: nil, tag: 1)
         
-        let mainVC = UINavigationController(rootViewController: MainViewController())
+        let mainVC = UINavigationController(rootViewController: TamaPickViewController())
         mainVC.tabBarItem = UITabBarItem(title: "다마고치", image: nil, tag: 2)
 
         

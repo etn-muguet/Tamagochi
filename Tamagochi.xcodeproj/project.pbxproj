@@ -11,6 +11,7 @@
 		EAC4E3B92E587A3A00EFC747 /* RxCocoa in Frameworks */ = {isa = PBXBuildFile; productRef = EAC4E3B82E587A3A00EFC747 /* RxCocoa */; };
 		EAC4E3BB2E587A3A00EFC747 /* RxSwift in Frameworks */ = {isa = PBXBuildFile; productRef = EAC4E3BA2E587A3A00EFC747 /* RxSwift */; };
 		EAED379D2E5D81B40004AF13 /* Alamofire in Frameworks */ = {isa = PBXBuildFile; productRef = EAED379C2E5D81B40004AF13 /* Alamofire */; };
+		EAED37EA2E5DCF090004AF13 /* Toast in Frameworks */ = {isa = PBXBuildFile; productRef = EAED37E92E5DCF090004AF13 /* Toast */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -46,6 +47,7 @@
 				EAC4E3BB2E587A3A00EFC747 /* RxSwift in Frameworks */,
 				EAED379D2E5D81B40004AF13 /* Alamofire in Frameworks */,
 				EAC4E3B92E587A3A00EFC747 /* RxCocoa in Frameworks */,
+				EAED37EA2E5DCF090004AF13 /* Toast in Frameworks */,
 				EAC4E3B62E587A2700EFC747 /* SnapKit in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -93,6 +95,7 @@
 				EAC4E3B82E587A3A00EFC747 /* RxCocoa */,
 				EAC4E3BA2E587A3A00EFC747 /* RxSwift */,
 				EAED379C2E5D81B40004AF13 /* Alamofire */,
+				EAED37E92E5DCF090004AF13 /* Toast */,
 			);
 			productName = Tamagochi;
 			productReference = EAC4E3932E58740600EFC747 /* Tamagochi.app */;
@@ -126,6 +129,7 @@
 				EAC4E3B42E587A2700EFC747 /* XCRemoteSwiftPackageReference "SnapKit" */,
 				EAC4E3B72E587A3A00EFC747 /* XCRemoteSwiftPackageReference "RxSwift" */,
 				EAED379B2E5D81B40004AF13 /* XCRemoteSwiftPackageReference "Alamofire" */,
+				EAED37E82E5DCF090004AF13 /* XCRemoteSwiftPackageReference "Toast-Swift" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = EAC4E3942E58740600EFC747 /* Products */;
@@ -379,6 +383,14 @@
 				minimumVersion = 5.10.2;
 			};
 		};
+		EAED37E82E5DCF090004AF13 /* XCRemoteSwiftPackageReference "Toast-Swift" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/scalessec/Toast-Swift.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 5.1.1;
+			};
+		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -401,6 +413,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = EAED379B2E5D81B40004AF13 /* XCRemoteSwiftPackageReference "Alamofire" */;
 			productName = Alamofire;
+		};
+		EAED37E92E5DCF090004AF13 /* Toast */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = EAED37E82E5DCF090004AF13 /* XCRemoteSwiftPackageReference "Toast-Swift" */;
+			productName = Toast;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

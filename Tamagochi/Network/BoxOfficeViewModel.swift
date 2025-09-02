@@ -23,12 +23,18 @@ class BoxOfficeViewModel: BaseViewModel {
     struct Output {
         
         let list: BehaviorSubject<[DailyBoxOffice]>
+        let errorMessege: PublishRelay<String>
+
         
         
     }
     func transform(input: Input) -> Output {
         
         let list: BehaviorSubject<[DailyBoxOffice]> = BehaviorSubject(value: [] )
+        
+        let errorMessege = PublishRelay<String>()
+        
+
         
      
         input.searchButtonClicked
@@ -43,6 +49,9 @@ class BoxOfficeViewModel: BaseViewModel {
 
             } onError: { owner, error in
                 print("onError")
+                
+                errorMessege.accept("\(error)")
+    
 
             } onCompleted: { owner in
                 print("onCompleted")
@@ -53,7 +62,7 @@ class BoxOfficeViewModel: BaseViewModel {
             }
             .disposed(by: disposeBag)
         
-        return Output(list: list)
+        return Output(list: list, errorMessege: errorMessege)
     }
     
     

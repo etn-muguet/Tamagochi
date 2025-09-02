@@ -12,16 +12,18 @@ import RxCocoa
 
 class MainViewController: UIViewController {
     
+    let viewModel = MainViewModel()
+    
     let disposeBag = DisposeBag()
 
     
     let messageView = UIImageView()
-    var messageLabel = UILabel.customLabel(title: "ashfgshfslfhslhfshflfsafsfadasa", textAlignment: .center, size: 15)
+    var messageLabel = UILabel.customLabel(title: "", textAlignment: .center, size: 15)
     let tamaImage = UIImageView()
     let conditionLabel = UILabel.customLabel(title: "반짝반짝 타마고치이", textAlignment: .center, size: 15)
-    let levelLabel = UILabel.customLabel(title: "레벨 10", textAlignment: .center, size: 13)
-    let riceCountLabel = UILabel.customLabel(title: "밥알 88개", textAlignment: .center, size: 13)
-    let waterCountLabel = UILabel.customLabel(title: "물방울 100개", textAlignment: .center, size: 13)
+    let levelLabel = UILabel.customLabel(title: "", textAlignment: .center, size: 13)
+    let riceCountLabel = UILabel.customLabel(title: "", textAlignment: .center, size: 13)
+    let waterCountLabel = UILabel.customLabel(title: "", textAlignment: .center, size: 13)
     let riceTextField = UITextField()
     let waterTextField = UITextField()
     let riceButton = UIButton()
@@ -44,6 +46,17 @@ class MainViewController: UIViewController {
         
 
     }
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        
+        let nickname = UserDefaults.standard.string(forKey: "nickname") ?? ""
+        
+        navigationItem.title = "\(nickname)님의 다마고치"
+        
+//        bind()//메세지 유저디폴트도 바뀌지만 설정화면으로 넘어갈 때 화면전환 여러번됨
+        
+        
+    }
     func bind() {
         
         naviButton.rx.tap
@@ -52,6 +65,29 @@ class MainViewController: UIViewController {
                 owner.navigationController?.pushViewController(vc, animated: true)
             }
             .disposed(by: disposeBag)
+        
+        let input = MainViewModel.Input(riceButton: riceButton.rx.tap, waterButton: waterButton.rx.tap,riceText: riceTextField.rx.text.orEmpty,waterText: waterTextField.rx.text.orEmpty)
+        
+        let output = viewModel.transform(input: input)
+        
+        output.riceCount
+            .bind(to: riceCountLabel.rx.text)
+            .disposed(by: disposeBag)
+        
+        output.waterCount
+            .bind(to: waterCountLabel.rx.text)
+            .disposed(by: disposeBag)
+        
+        output.levelCount
+            .bind(to: levelLabel.rx.text)
+            .disposed(by: disposeBag)
+        
+        output.messegeText
+            .bind(to: messageLabel.rx.text)
+            .disposed(by: disposeBag)
+        
+        
+        
         
     
     }
@@ -127,34 +163,44 @@ extension MainViewController: ViewDesignProtocol {
     
     func configureView() {
         
-        navigationItem.title = "대장님의 다마고치"
+//        navigationItem.title = "대장님의 다마고치"
         
         navigationItem.rightBarButtonItem = naviButton
         
 //        messageView.backgroundColor = .systemBlue
         messageView.image = .bubble
         
-        tamaImage.backgroundColor = .systemBlue
+//        tamaImage.backgroundColor = .systemBlue
+        tamaImage.image = UIImage(named: "1-1")
         
         stackView.distribution = .fillProportionally
-        stackView.backgroundColor = .brown
         
-        stackView2.distribution = .fillProportionally
-        stackView2.backgroundColor = .brown
+        stackView2.distribution = .fill
+        stackView2.spacing = 10
         
         stackView3.distribution = .fill
-        stackView3.backgroundColor = .brown
+        stackView3.spacing = 10
+
+ 
+        riceButton.configuration = .customButton(image: "carrot", title: "밥 먹기")
+        riceButton.layer.cornerRadius = 10
+        riceButton.layer.borderColor = UIColor.systemIndigo.cgColor
+        riceButton.layer.borderWidth = 1
+        riceButton.clipsToBounds = true
         
-        riceButton.setTitle("밥먹기", for: .normal)
-        
-        
-        waterButton.setTitle("물먹기", for: .normal)
+
+        waterButton.configuration = .customButton(image: "drop.circle", title: "물 먹기")
+        waterButton.layer.cornerRadius = 10
+        waterButton.layer.borderColor = UIColor.systemIndigo.cgColor
+        waterButton.layer.borderWidth = 1
+        waterButton.clipsToBounds = true
+
         
         riceTextField.placeholder = "밥주세용"
-        riceTextField.backgroundColor = .green
+
+        
         
         waterTextField.placeholder = "물주세용"
-        waterTextField.backgroundColor = .green
 
         
         

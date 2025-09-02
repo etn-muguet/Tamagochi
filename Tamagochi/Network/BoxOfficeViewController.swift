@@ -9,7 +9,7 @@ import UIKit
 import SnapKit
 import RxSwift
 import RxCocoa
-import Alamofire
+import Toast
 
 class BoxOfficeViewController: UIViewController {
     
@@ -60,8 +60,16 @@ class BoxOfficeViewController: UIViewController {
             .bind(to: self.list)
             .disposed(by: disposeBag)
         
-
-
+        output.errorMessege
+            .bind(with: self) { owner, error in
+                owner.view.makeToast(error , position: .center, title: "네트워크 통신 에러")
+            }
+            .disposed(by: disposeBag)
+     
+    }
+    func toastAction(message: String) {
+        
+        view.makeToast(message , position: .center, title: "네트워크 통신 에러")
 
     }
     func viewDesign() {
